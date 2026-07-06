@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aunque el mundo nos diera solo un instante...</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Marcellus&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#4a214d 0%,#22112b 30%,#120a18 65%,#08070d 100%);
+
+overflow-x:hidden;
+font-family:'Cormorant Garamond',serif;
+color:#fff;
+
+}
+
+/*=============================
+FONDO ROMÁNTICO
+=============================*/
+
+body::before{
+
+content:"";
+position:fixed;
+inset:0;
+
+background:
+
+radial-gradient(circle at 20% 20%,rgba(255,170,210,.18),transparent 22%),
+
+radial-gradient(circle at 82% 15%,rgba(255,230,170,.10),transparent 24%),
+
+radial-gradient(circle at 70% 80%,rgba(255,160,210,.12),transparent 30%),
+
+radial-gradient(circle at 10% 85%,rgba(255,255,255,.05),transparent 20%);
+
+animation:aurora 18s ease-in-out infinite alternate;
+
+pointer-events:none;
+
+z-index:-5;
+
+}
+
+@keyframes aurora{
+
+0%{
+
+transform:scale(1);
+
+filter:blur(0px);
+
+}
+
+100%{
+
+transform:scale(1.18);
+
+filter:blur(10px);
+
+}
+
+}
+
+/*=============================
+ESTRELLAS
+=============================*/
+
+.stars{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-3;
+
+}
+
+.star{
+
+position:absolute;
+
+width:2px;
+
+height:2px;
+
+background:white;
+
+border-radius:50%;
+
+opacity:.8;
+
+animation:twinkle 4s infinite ease-in-out;
+
+box-shadow:
+
+0 0 8px white,
+
+0 0 15px rgba(255,255,255,.8);
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.2;
+
+transform:scale(.7);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.6);
+
+}
+
+}
+
+/*=============================
+PÉTALOS
+=============================*/
+
+.petals{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+.petal{
+
+position:absolute;
+
+top:-100px;
+
+font-size:20px;
+
+opacity:.18;
+
+animation:fall linear infinite;
+
+filter:drop-shadow(0 0 10px rgba(255,180,220,.4));
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:
+translateY(-100px)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translateY(120vh)
+translateX(90px)
+rotate(360deg);
+
+}
+
+}
+
+/*=============================
+CONTENEDOR
+=============================*/
+
+.wrapper{
+
+width:min(960px,92%);
+
+margin:70px auto;
+
+position:relative;
+
+}
+
+/*=============================
+MARCO
+=============================*/
+
+.frame{
+
+position:relative;
+
+padding:70px;
+
+border-radius:34px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+rgba(255,255,255,.11),
+
+rgba(255,255,255,.05)
+
+);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:
+
+0 25px 70px rgba(0,0,0,.55),
+
+0 0 60px rgba(255,182,220,.08);
+
+overflow:hidden;
+
+}
+
+.frame::before{
+
+content:"";
+
+position:absolute;
+
+inset:14px;
+
+border-radius:24px;
+
+border:1px solid rgba(255,220,235,.18);
+
+pointer-events:none;
+
+}
+
+.frame::after{
+
+content:"";
+
+position:absolute;
+
+inset:-120px;
+
+background:
+
+conic-gradient(
+
+from 180deg,
+
+transparent,
+
+rgba(255,215,240,.12),
+
+transparent,
+
+rgba(255,255,255,.07),
+
+transparent
+
+);
+
+animation:rotateGlow 18s linear infinite;
+
+}
+
+@keyframes rotateGlow{
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/*=============================
+ORNAMENTOS
+=============================*/
+
+.corner{
+
+position:absolute;
+
+font-size:46px;
+
+color:rgba(255,220,235,.55);
+
+text-shadow:
+
+0 0 18px rgba(255,200,225,.4);
+
+}
+
+.corner.tl{
+
+top:18px;
+
+left:24px;
+
+}
+
+.corner.tr{
+
+top:18px;
+
+right:24px;
+
+transform:rotate(90deg);
+
+}
+
+.corner.bl{
+
+bottom:18px;
+
+left:24px;
+
+transform:rotate(-90deg);
+
+}
+
+.corner.br{
+
+bottom:18px;
+
+right:24px;
+
+transform:rotate(180deg);
+
+}
+
+/*=============================
+CABECERA
+=============================*/
+
+.header{
+
+text-align:center;
+
+margin-bottom:60px;
+
+position:relative;
+
+z-index:5;
+
+}
+
+.header::after{
+
+content:"";
+
+display:block;
+
+width:170px;
+
+height:1px;
+
+margin:30px auto 0;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,220,235,.85),
+
+transparent
+
+);
+
+}
+
+.title{
+
+font-family:'Marcellus',serif;
+
+font-size:clamp(2.2rem,5vw,3.7rem);
+
+line-height:1.25;
+
+letter-spacing:3px;
+
+text-transform:uppercase;
+
+color:#fff8fb;
+
+text-shadow:
+
+0 0 18px rgba(255,220,235,.35),
+
+0 0 45px rgba(255,180,215,.25);
+
+margin-bottom:22px;
+
+}
+
+.date{
+
+font-family:'Montserrat',sans-serif;
+
+letter-spacing:5px;
+
+font-size:.82rem;
+
+text-transform:uppercase;
+
+color:#f7dce9;
+
+opacity:.9;
+
+}
+
+.intro{
+
+margin-top:35px;
+
+font-family:'Great Vibes',cursive;
+
+font-size:3rem;
+
+color:#ffeaf4;
+
+text-shadow:
+
+0 0 18px rgba(255,220,235,.5);
+
+}
+
+/*==================================================
+CUERPO DEL POEMA
+==================================================*/
+
+.poem{
+
+position:relative;
+z-index:5;
+
+max-width:760px;
+margin:auto;
+
+display:flex;
+flex-direction:column;
+gap:24px;
+
+}
+
+.verse{
+
+font-size:1.48rem;
+line-height:2.08;
+font-weight:400;
+color:#fffafc;
+
+text-align:center;
+
+text-shadow:
+0 0 10px rgba(255,220,235,.08);
+
+opacity:0;
+transform:translateY(35px);
+
+animation:showVerse 1.2s forwards;
+
+}
+
+.verse:nth-child(odd){
+
+animation-delay:.15s;
+
+}
+
+.verse:nth-child(even){
+
+animation-delay:.35s;
+
+}
+
+@keyframes showVerse{
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/*==================================================
+VERSOS ESPECIALES
+==================================================*/
+
+.whisper{
+
+font-family:'Great Vibes',cursive;
+
+font-size:2.45rem;
+
+color:#ffe8f5;
+
+line-height:1.5;
+
+}
+
+.pause{
+
+font-size:1.85rem;
+
+letter-spacing:7px;
+
+color:rgba(255,220,235,.55);
+
+}
+
+.highlight{
+
+display:inline-block;
+
+padding:0 8px;
+
+background:linear-gradient(
+transparent 65%,
+rgba(255,196,220,.18) 65%
+);
+
+color:#fff6fb;
+
+}
+
+.memory{
+
+font-style:italic;
+
+color:#ffdbe9;
+
+}
+
+.finalWords{
+
+margin-top:50px;
+
+font-family:'Great Vibes',cursive;
+
+font-size:3.4rem;
+
+line-height:1.45;
+
+text-align:center;
+
+color:#fff3f8;
+
+text-shadow:
+
+0 0 20px rgba(255,220,235,.45),
+0 0 45px rgba(255,170,215,.30);
+
+}
+
+/*==================================================
+SEPARADORES
+==================================================*/
+
+.divider{
+
+margin:18px auto;
+
+width:210px;
+height:26px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:18px;
+
+}
+
+.divider span{
+
+width:52px;
+height:1px;
+
+background:rgba(255,220,235,.35);
+
+}
+
+.divider i{
+
+font-style:normal;
+
+font-size:18px;
+
+color:#ffd6e8;
+
+animation:pulseHeart 2.8s infinite;
+
+}
+
+@keyframes pulseHeart{
+
+0%,100%{
+
+transform:scale(1);
+
+opacity:.8;
+
+}
+
+50%{
+
+transform:scale(1.35);
+
+opacity:1;
+
+}
+
+}
+
+/*==================================================
+FRASE FINAL
+==================================================*/
+
+.signature{
+
+margin-top:65px;
+
+text-align:center;
+
+}
+
+.signature .love{
+
+font-family:'Great Vibes',cursive;
+
+font-size:4rem;
+
+color:#ffe8f5;
+
+text-shadow:
+
+0 0 18px rgba(255,215,235,.6),
+0 0 35px rgba(255,170,210,.35);
+
+margin-bottom:15px;
+
+}
+
+.signature p{
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:1.35rem;
+
+line-height:2;
+
+color:#fff9fc;
+
+}
+
+/*==================================================
+BRILLOS
+==================================================*/
+
+.sparkles{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+}
+
+.spark{
+
+position:absolute;
+
+width:5px;
+height:5px;
+
+border-radius:50%;
+
+background:white;
+
+opacity:.7;
+
+box-shadow:
+
+0 0 15px white,
+0 0 25px #ffd2eb;
+
+animation:spark 5s infinite ease-in-out;
+
+}
+
+@keyframes spark{
+
+0%{
+
+opacity:0;
+transform:translateY(20px) scale(.4);
+
+}
+
+50%{
+
+opacity:1;
+transform:translateY(-12px) scale(1);
+
+}
+
+100%{
+
+opacity:0;
+transform:translateY(-45px) scale(.2);
+
+}
+
+}
+
+/*==================================================
+SCROLL
+==================================================*/
+
+::-webkit-scrollbar{
+
+width:11px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#120a18;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+border-radius:30px;
+
+background:
+
+linear-gradient(
+180deg,
+#ffd7e9,
+#b66fa6
+);
+
+}
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:900px){
+
+.frame{
+
+padding:55px 28px;
+
+}
+
+.title{
+
+letter-spacing:1px;
+
+}
+
+.intro{
+
+font-size:2.5rem;
+
+}
+
+.verse{
+
+font-size:1.28rem;
+line-height:1.95;
+
+}
+
+.whisper{
+
+font-size:2rem;
+
+}
+
+.finalWords{
+
+font-size:2.7rem;
+
+}
+
+.signature .love{
+
+font-size:3.1rem;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.frame{
+
+padding:45px 18px;
+
+border-radius:24px;
+
+}
+
+.title{
+
+font-size:2rem;
+
+}
+
+.date{
+
+font-size:.72rem;
+
+letter-spacing:2px;
+
+}
+
+.intro{
+
+font-size:2.15rem;
+
+}
+
+.verse{
+
+font-size:1.15rem;
+
+line-height:1.85;
+
+}
+
+.whisper{
+
+font-size:1.8rem;
+
+}
+
+.finalWords{
+
+font-size:2.2rem;
+
+}
+
+.signature .love{
+
+font-size:2.7rem;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="petals"></div>
+
+<div class="wrapper">
+
+    <div class="frame">
+
+        <div class="sparkles"></div>
+
+        <div class="corner tl">❦</div>
+        <div class="corner tr">❦</div>
+        <div class="corner bl">❦</div>
+        <div class="corner br">❦</div>
+
+        <header class="header">
+
+            <h1 class="title">
+                AUNQUE EL MUNDO NOS DIERA SOLO UN INSTANTE,<br>
+                YO ELEGIRÍA VIVIRLO CONTIGO
+            </h1>
+
+            <div class="date">
+                Domingo, 5 de julio de 2026 — Noche
+            </div>
+
+            <div class="intro">
+                Mi amor...
+            </div>
+
+        </header>
+
+        <section class="poem">
+
+            <p class="verse">
+                Esta noche no quiero escribir sobre grandes aventuras,
+                ni sobre viajes imposibles,
+                ni sobre sueños que aún no existen.
+            </p>
+
+            <p class="verse whisper">
+                Quiero escribir sobre algo mucho más sencillo...
+            </p>
+
+            <p class="verse">
+                Sobre nosotros.
+            </p>
+
+            <p class="verse">
+                Sobre ese momento en el que compartimos una película,
+                unas risas,
+                una comida
+                y el inmenso privilegio
+                de tenernos tan cerca.
+            </p>
+
+            <div class="divider">
+                <span></span>
+                <i>❤</i>
+                <span></span>
+            </div>
+
+            <p class="verse">
+                Porque, ¿sabes algo?
+            </p>
+
+            <p class="verse">
+                Hay personas que pasan toda una vida buscando un instante
+                como el que yo tuve contigo hoy.
+            </p>
+
+            <p class="verse">
+                Quizá para otros solo fue una salida cualquiera...
+            </p>
+
+            <p class="verse">
+                Pero para mí
+                fue una colección de pequeños milagros.
+            </p>
+
+            <p class="verse memory">
+                Ver tu sonrisa iluminada por la pantalla.
+            </p>
+
+            <p class="verse memory">
+                Escuchar tu voz tan cerquita de mí.
+            </p>
+
+            <p class="verse">
+                Sentir que,
+                aunque el mundo seguía corriendo allá afuera,
+                el tiempo parecía detenerse únicamente para nosotros.
+            </p>
+
+            <p class="verse whisper">
+                Y mientras todos miraban la película...
+            </p>
+
+            <p class="verse">
+                Yo también te miraba a ti.
+            </p>
+
+            <p class="verse">
+                Porque nunca habrá historia más bonita
+                que la de tu rostro cuando sonríes.
+            </p>
+
+            <p class="verse">
+                Nunca habrá mejor banda sonora
+                que escuchar tu risa.
+            </p>
+
+            <p class="verse">
+                Nunca habrá escena que logre competir
+                con el simple hecho
+                de tenerte a mi lado.
+            </p>
+
+            <div class="divider">
+                <span></span>
+                <i>❀</i>
+                <span></span>
+            </div>
+
+            <p class="verse">
+                Confieso que,
+                por momentos,
+                imaginé que la tarde podía durar mucho más.
+            </p>
+
+            <p class="verse">
+                Que podíamos abrazarnos durante horas.
+            </p>
+
+            <p class="verse">
+                Que el reloj olvidara avanzar.
+            </p>
+
+            <p class="verse">
+                Que el mundo nos regalara unos minutos adicionales
+                para seguir disfrutándonos.
+            </p>
+
+            <p class="verse">
+                A veces siento que todo podría ser todavía más perfecto.
+            </p>
+
+            <p class="verse">
+                Que podríamos vivir muchas cosas más.
+            </p>
+
+            <p class="verse">
+                Que aún nos quedan miles de momentos esperándonos.
+            </p>
+
+            <p class="verse">
+                Pero hoy entendí algo muy importante...
+            </p>
+
+            <p class="verse highlight">
+                La felicidad no siempre llega haciendo ruido.
+            </p>
+
+            <p class="verse">
+                A veces llega silenciosa...
+            </p>
+
+            <p class="verse">
+                Sentándose justo al lado de uno.
+            </p>
+
+            <p class="verse">
+                Tomando la forma de la persona que más ama.
+            </p>
+
+            <p class="verse whisper">
+                Y esa persona eres tú.
+            </p>
+
+            <p class="verse">
+                Hoy bastó con sentir el calor de tu piel
+                cuando nuestras manos se acercaban.
+            </p>
+
+            <p class="verse">
+                Bastó con esa cercanía
+                que hacía que mi corazón
+                olvidara cualquier otra cosa.
+            </p>
+
+            <p class="verse">
+                Claro que hubo momentos
+                en los que deseé abrazarte todavía más fuerte...
+            </p>
+
+            <p class="verse">
+                Quedarme aún más cerca de ti.
+            </p>
+
+            <p class="verse">
+                Sentirte un poquito más.
+            </p>
+
+            <p class="verse">
+                Porque cuando estoy contigo
+                nunca parece suficiente.
+            </p>
+
+            <p class="verse">
+                Siempre quiero un minuto más.
+                Un abrazo más.
+                Una sonrisa más.
+                Un beso más.
+            </p>
+
+            <p class="verse">
+                No porque me falte algo...
+            </p>
+
+            <p class="verse highlight">
+                Sino porque contigo
+                todo lo bonito se vuelve demasiado corto.
+            </p>
+
+                        <div class="divider">
+                <span></span>
+                <i>❤</i>
+                <span></span>
+            </div>
+
+            <p class="verse">
+                Pero también comprendí que el amor sabe esperar.
+            </p>
+
+            <p class="verse">
+                Que no necesita apresurarse para ser inmenso.
+            </p>
+
+            <p class="verse">
+                Que cada momento llegará cuando tenga que llegar.
+            </p>
+
+            <p class="verse whisper">
+                Y mientras tanto...
+            </p>
+
+            <p class="verse">
+                Seguiré enamorándome de los pequeños detalles.
+            </p>
+
+            <p class="verse">
+                De la manera en que acomodas tu cabello.
+            </p>
+
+            <p class="verse">
+                De cómo me miras cuando piensas que no me doy cuenta.
+            </p>
+
+            <p class="verse">
+                De tu voz.
+                De tus manos.
+                De tus ocurrencias.
+            </p>
+
+            <p class="verse">
+                De esa ternura que hace que cualquier lugar
+                se convierta en mi sitio favorito
+                si tú estás ahí.
+            </p>
+
+            <div class="divider">
+                <span></span>
+                <i>❀</i>
+                <span></span>
+            </div>
+
+            <p class="verse">
+                Hoy no me llevo solamente el recuerdo de una película.
+            </p>
+
+            <p class="verse">
+                Me llevo la sensación de haber construido
+                otro pedacito de nuestra historia.
+            </p>
+
+            <p class="verse">
+                Una historia que no necesita ser perfecta
+                para ser maravillosa.
+            </p>
+
+            <p class="verse highlight">
+                Porque su verdadera magia eres tú.
+            </p>
+
+            <p class="verse">
+                Porque eres la única persona capaz
+                de convertir un día común
+                en uno que guardaré para siempre.
+            </p>
+
+            <p class="verse">
+                Y si algún día me preguntan cuál fue
+                la mejor parte de esta salida...
+            </p>
+
+            <p class="verse">
+                Diré que fue compartirla contigo.
+            </p>
+
+            <p class="verse">
+                Porque ningún cine puede competir
+                con la luz de tus ojos.
+            </p>
+
+            <p class="verse">
+                Ninguna canción con el sonido de tu risa.
+            </p>
+
+            <p class="verse">
+                Ningún paisaje con la paz
+                que siento cuando estás a mi lado.
+            </p>
+
+            <p class="verse">
+                Gracias por regalarme otro recuerdo
+                que llevará tu nombre.
+            </p>
+
+            <p class="verse">
+                Gracias por hacer que incluso los momentos
+                más sencillos tengan un valor infinito.
+            </p>
+
+            <p class="verse">
+                Gracias por existir.
+            </p>
+
+            <p class="verse">
+                Y gracias por permitirme seguir descubriendo
+                que, después de cada salida contigo,
+                regreso más enamorado que antes.
+            </p>
+
+            <p class="verse">
+                Esta noche cierro los ojos
+                con una sola certeza.
+            </p>
+
+            <p class="verse">
+                No importa cuántas películas veamos.
+            </p>
+
+            <p class="verse">
+                No importa cuántas comidas compartamos.
+            </p>
+
+            <p class="verse">
+                No importa cuántos planes sencillos
+                tenga la vida para nosotros.
+            </p>
+
+            <p class="verse">
+                Si al final del día puedo volver a casa
+                sabiendo que estuve contigo...
+            </p>
+
+            <p class="verse highlight">
+                Entonces siempre sentiré que fui
+                el hombre más afortunado del mundo.
+            </p>
+
+            <p class="verse">
+                Te amo con una intensidad
+                que ninguna pantalla podría proyectar.
+            </p>
+
+            <p class="verse">
+                Con una paciencia que seguirá esperando
+                cada nuevo momento
+                que el destino nos regale.
+            </p>
+
+            <p class="verse">
+                Y con un corazón que,
+                desde hace mucho tiempo,
+                dejó de pertenecerse...
+            </p>
+
+            <p class="finalWords">
+                Porque decidió vivir,
+                completamente,
+                dentro del tuyo.
+            </p>
+
+            <div class="signature">
+
+                <div class="love">
+                    Buenas noches, mi princesa hermosa
+                </div>
+
+                <p>
+                    Que sueñes tan bonito como hiciste sentir mi corazón durante todo este día.
+                    <br><br>
+                    Y recuerda siempre que,
+                    incluso cuando el mundo nos regale únicamente momentos sencillos...
+                    <br><br>
+                    <strong>Si son contigo...</strong>
+                    <br><br>
+                    <strong>Para mí siempre serán extraordinarios.</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+
+const stars=document.querySelector('.stars');
+
+for(let i=0;i<120;i++){
+
+const s=document.createElement('span');
+
+s.className='star';
+
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*4+'s';
+s.style.animationDuration=(3+Math.random()*4)+'s';
+
+stars.appendChild(s);
+
+}
+
+const petals=document.querySelector('.petals');
+
+const flowers=['🌸','🌺','💮','🌷'];
+
+for(let i=0;i<26;i++){
+
+const p=document.createElement('span');
+
+p.className='petal';
+
+p.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(10+Math.random()*10)+'s';
+p.style.animationDelay=Math.random()*10+'s';
+p.style.fontSize=(16+Math.random()*18)+'px';
+
+petals.appendChild(p);
+
+}
+
+const sparkles=document.querySelector('.sparkles');
+
+for(let i=0;i<45;i++){
+
+const sp=document.createElement('span');
+
+sp.className='spark';
+
+sp.style.left=Math.random()*100+'%';
+sp.style.top=Math.random()*100+'%';
+sp.style.animationDelay=Math.random()*5+'s';
+
+sparkles.appendChild(sp);
+
+}
+
+</script>
+
+</body>
+              </html>
